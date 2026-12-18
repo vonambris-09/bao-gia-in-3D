@@ -195,7 +195,7 @@ export default function App() {
       try { return JSON.parse(saved); } catch { /* hỏng thì dùng mặc định */ }
     }
     return {
-      materialId: '', hours: 10, minutes: 14, weightG: 394,
+      materialId: '', days: 0, hours: 10, minutes: 14, weightG: 394,
       infillPercent: 20, layerHeightMm: 0.2, extraFee: 10000, note: generateShortId(),
     };
   });
@@ -356,7 +356,7 @@ export default function App() {
     if (!selectedMaterial) {
       return { materialCost: 0, electricityCost: 0, depreciationCost: 0, internalTotal: 0, customerTotal: 0 };
     }
-    const totalHours = params.hours + params.minutes / 60;
+    const totalHours = (params.days || 0) * 24 + params.hours + params.minutes / 60;
     const materialCost = (params.weightG / 1000) * selectedMaterial.pricePerKg;
     const electricityCost = (systemSettings.machinePowerW / 1000) * systemSettings.electricityPriceKwh * totalHours;
     const depreciationCost = systemSettings.depreciationPerHour * totalHours;
@@ -695,13 +695,18 @@ export default function App() {
                           {(systemSettings.mayIn || []).map(m => <option key={m.id} value={m.id}>{m.ten}</option>)}
                         </Select>
                       </Field>
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-3 gap-3">
+                        <Field label="Ngày">
+                          <NumberInput value={params.days || 0} onChange={e => setParams({ ...params, days: Number(e.target.value) })} />
+                        </Field>
                         <Field label="Giờ in">
                           <NumberInput value={params.hours} onChange={e => setParams({ ...params, hours: Number(e.target.value) })} />
                         </Field>
                         <Field label="Phút">
                           <NumberInput value={params.minutes} onChange={e => setParams({ ...params, minutes: Number(e.target.value) })} />
                         </Field>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
                         <Field label="Khối lượng (g)">
                           <NumberInput value={params.weightG} onChange={e => setParams({ ...params, weightG: Number(e.target.value) })} />
                         </Field>

@@ -40,6 +40,7 @@ export const DEFAULT_MARKUP = 2.25;
 
 export interface QuoteParams {
   materialId: string;
+  days?: number;               // slicer ghi thời gian in kiểu "1d 3h 20m"; hồ sơ cũ không có
   hours: number;
   minutes: number;
   weightG: number;
